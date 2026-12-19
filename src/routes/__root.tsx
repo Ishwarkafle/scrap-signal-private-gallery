@@ -13,6 +13,9 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { THEME_INIT_SCRIPT } from "../lib/theme";
 import { NotFoundPage } from "../components/site/NotFoundPage";
+import { getPublicConfig } from "../lib/public-config.functions";
+import { publicConfigScript } from "../lib/public-config";
+import { MapConfigContext } from "../components/site/ServiceAreaMap";
 
 function NotFoundComponent() {
   return <NotFoundPage />;
@@ -57,7 +60,8 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  head: () => ({
+  loader: () => getPublicConfig(),
+  head: ({ loaderData }) => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
@@ -69,7 +73,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    scripts: [{ children: THEME_INIT_SCRIPT }],
+    scripts: [
+      { children: publicConfigScript(loaderData ?? { supabaseUrl: "", supabaseKey: "", cartoKey: "" }) },
+      { children: THEME_INIT_SCRIPT },
+    ],
     links: [
       {
         rel: "stylesheet",
@@ -100,11 +107,12 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const config = Route.useLoaderData();
 
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <MapConfigContext.Provider value={config}><Outlet /></MapConfigContext.Provider>
     </QueryClientProvider>
   );
 }

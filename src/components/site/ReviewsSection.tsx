@@ -26,7 +26,7 @@ export function ReviewsSection() {
   const visibleReviews = Array.from({ length: Math.min(3, total) }, (_, offset) => {
     const index = (current + offset) % total;
     return { review: customerReviews[index], index };
-  });
+  }).filter((item): item is { review: (typeof customerReviews)[number]; index: number } => item.review !== undefined);
 
   const previous = () => setCurrent((value) => (value - 1 + total) % total);
   const next = () => setCurrent((value) => (value + 1) % total);

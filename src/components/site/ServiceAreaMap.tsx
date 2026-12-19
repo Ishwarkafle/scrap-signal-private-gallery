@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
+import { useContext, createContext } from "react";
+import type { PublicConfig } from "@/lib/public-config";
 
 type LeafletMap = {
   fitBounds: (bounds: unknown, options?: Record<string, unknown>) => void;
@@ -41,7 +43,7 @@ const places: { name: string; coordinates: [number, number]; detail: string }[] 
   { name: "Pickering", coordinates: [43.8384, -79.0868], detail: "Greater Toronto Area" },
 ];
 
-const CARTO_KEY = import.meta.env.VITE_CARTO_API_KEY as string | undefined;
+export const MapConfigContext = createContext<PublicConfig>({ supabaseUrl: "", supabaseKey: "", cartoKey: "" });
 const LEAFLET_CSS = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
 const LEAFLET_JS = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
 
@@ -74,6 +76,8 @@ function loadLeaflet(): Promise<LeafletApi> {
 }
 
 export function ServiceAreaMap({ variant = "full" }: { variant?: "full" | "home" }) {
+  const config = useContext(MapConfigContext);
+  const CARTO_KEY = config.cartoKey || import.meta.env['VITE_CARTO_API_KEY'];
   const mapElement = useRef<HTMLDivElement>(null);
   const [mapError, setMapError] = useState(false);
 
@@ -118,7 +122,7 @@ export function ServiceAreaMap({ variant = "full" }: { variant?: "full" | "home"
       cancelled = true;
       map?.remove();
     };
-  }, []);
+  }, [CARTO_KEY]);
 
   if (variant === "home") {
     return (
