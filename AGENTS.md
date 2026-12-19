@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Migration architecture
+- Preserve the archived TanStack Start website and supported target's pinned TanStack versions; this migration must not redesign the UI.
+- Use app-owned Supabase helpers in src/lib for the user's external Supabase destination; do not enable a new managed Cloud project or edit generated platform clients.
+- Read privileged credentials only in server-only helpers, and verify user/cron callers before private operations; external Supabase retains RLS boundaries.
+- Keep original external endpoint paths and legacy Lovable fallbacks until replacements have been exercised; this enables safe staged cutover.

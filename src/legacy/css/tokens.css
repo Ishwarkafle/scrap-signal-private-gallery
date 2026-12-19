@@ -1,0 +1,110 @@
+/* ==========================================================================
+   Design tokens — Car Scrap
+   Source: Figma file YEc9qDmiQEJIYQyx0D6Jn7. The file defines no Figma
+   variables, so every token below is derived from the values the design uses.
+
+   Fluid values use clamp() and are pinned to the design's two reference
+   frames: 390px (mobile) and 1440px (desktop). They match the design exactly
+   at those widths and scale smoothly in between (tablet) and cap above 1440.
+   Formula: clamp(MIN, MIN - (MAX-MIN)*390/1050 + (MAX-MIN)/10.5 * 1vw, MAX)
+   ========================================================================== */
+
+:root {
+  /* ---- Color (overridden by /css/brand.css from site.config.json) ---- */
+  --color-brand-700: #1B4F9C;
+  --color-ink-900: #111111;
+  --color-ink-500: #5C6570;
+  --color-surface-50: #F4F6F8;
+  --color-border: #E2E6EB;
+  --color-white: #ffffff;
+  --color-amber: #E8A317;
+  --color-lime-200: #E8A317;
+  --color-mint-100: #dbe6f6;
+  --color-sage-300: #c5ccd4;
+  --color-error-600: #b3261e;
+
+  /* ---- Typography: families ---- */
+  --font-display: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* ---- Typography: tracking & leading ---- */
+  --tracking-display: -0.03em;  /* marketing headings (e.g. 70px → -2.1px) */
+  --tracking-quote: -0.02em;    /* quote-flow headings (e.g. 38px → -0.76px) */
+  --tracking-eyebrow: 0.12em;   /* home eyebrows (11px → 1.32px) */
+  --tracking-eyebrow-sm: 0.1em; /* sub-page eyebrows (11px → 1.1px) */
+  --leading-display: 1.16;
+  --leading-quote-heading: 1.2;
+  --leading-body: 1.5;
+  --leading-ui: 1.45;
+
+  /* ---- Typography: fluid sizes (mobile 390 → desktop 1440) ---- */
+  --fs-hero: clamp(46px, 37.086px + 2.2857vw, 70px);
+  --fs-page-title: clamp(40px, 31.829px + 2.0952vw, 62px);
+  --fs-h2: clamp(32px, 28.286px + 0.9524vw, 42px);          /* home section headings */
+  --fs-h2-coverage: clamp(34px, 30.286px + 0.9524vw, 44px);
+  --fs-h2-cta-home: clamp(34px, 29.543px + 1.1429vw, 46px);
+  --fs-h2-cta: clamp(32px, 28.286px + 0.9524vw, 42px);      /* sub-page banners */
+  --fs-h2-sub: clamp(30px, 27.771px + 0.5714vw, 36px);      /* sub-page section headings */
+  --fs-h2-split: clamp(28px, 25.771px + 0.5714vw, 34px);    /* "A car with a past." */
+  --fs-row-title: clamp(24px, 22.514px + 0.381vw, 28px);    /* service / step rows */
+  --fs-big-num: clamp(28px, 26.514px + 0.381vw, 32px);      /* how-it-works numerals */
+  --fs-card-h2: clamp(26px, 23.771px + 0.5714vw, 32px);     /* contact cards */
+  --fs-area-title: clamp(34px, 31.029px + 0.7619vw, 42px);  /* "Toronto" */
+  --fs-lead: clamp(16px, 15.257px + 0.1905vw, 18px);        /* intro paragraphs */
+  --fs-quote-h1: clamp(32px, 29.771px + 0.5714vw, 38px);
+  --fs-quote-h2: clamp(25px, 23.886px + 0.2857vw, 28px);
+  --fs-confirm-h1: clamp(32px, 29.029px + 0.7619vw, 40px);
+
+  /* ---- Typography: fixed sizes ---- */
+  --fs-eyebrow: 11px;
+  --fs-card-title: 24px;
+  --fs-step-title: 22px;
+  --fs-body: 16px;
+  --fs-body-sm: 14px;
+  --fs-body-xs: 12px;
+
+  /* ---- Spacing & layout ---- */
+  --gutter: clamp(24px, 6.857vw - 2.743px, 96px);           /* page side padding: 24 → 96 */
+  --gutter-quote: clamp(24px, 3.048vw + 12.114px, 56px);    /* quote flow: 24 → 56 */
+  --container-max: 1248px;
+  --section-y: clamp(48px, 3.0476vw + 36.114px, 80px);      /* home sections: 48 → 80 */
+  --section-y-sub: clamp(48px, 2.2857vw + 39.086px, 72px);  /* sub-pages: 48 → 72 */
+  --stack-gap: clamp(28px, 1.1429vw + 23.543px, 40px);      /* home sections: 28 → 40 */
+  --stack-gap-sub: clamp(24px, 1.1429vw + 19.543px, 36px);  /* sub-pages: 24 → 36 */
+  --header-h: 100px;
+
+  /* ---- Radius ---- */
+  --radius-sm: 999px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+
+  /* ---- Breakpoint reference (media queries cannot read custom properties) ----
+     Desktop layout:  min-width 960px
+     Quote sidebar:   min-width 900px
+     Mobile:          below 640px                                              */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-white: #101318;
+    --color-ink-900: #f4f6f8;
+    --color-ink-500: #a8b0b8;
+    --color-surface-50: #1a1f27;
+    --color-border: #2c3440;
+    --color-brand-700: #4d7fd4;
+    --color-mint-100: #9bb6de;
+    --color-sage-300: #8b95a1;
+  }
+}
+[data-theme="dark"] {
+  --color-white: #101318;
+  --color-ink-900: #f4f6f8;
+  --color-ink-500: #a8b0b8;
+  --color-surface-50: #1a1f27;
+  --color-border: #2c3440;
+  --color-brand-700: #4d7fd4;
+  --color-mint-100: #9bb6de;
+  --color-sage-300: #8b95a1;
+}

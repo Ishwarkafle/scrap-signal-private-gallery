@@ -1,0 +1,14 @@
+Image sources
+
+The following images are loaded from Unsplash's image CDN and are available under the Unsplash License.
+They are used as illustrative stock photography, not as photos of the actual business, staff, customers,
+or completed jobs. Keep the source URLs in src/lib/site-images.ts.
+
+- Hero tow-truck image: Ali Ananta — https://unsplash.com/photos/a-car-being-towed-on-a-flatbed-truck-iJGax56o5yU
+- Accident-damaged vehicle: Clark Van Der Beken — https://unsplash.com/photos/damaged-silver-car-with-crushed-hood-CSkriQWeTVs
+- Driveway vehicle: Caras Creative Studio — https://unsplash.com/photos/a-car-parked-in-a-driveway-iNp1cRP4yk0
+- Used SUV: Duc Van — https://unsplash.com/photos/black-ford-everest-suv-on-driveway-gCE639_EJXk
+- Auto recycling yard: Nik — https://unsplash.com/photos/a-bunch-of-cars-that-are-sitting-in-the-dirt-L1-C18SAeV8
+- Tow/recovery image: Usman Malik — https://unsplash.com/photos/a-red-car-is-on-a-flatbed-tow-truck-kE__1vnDxg4
+
+The site logo and browser favicon both use public/favicon.png, as requested.

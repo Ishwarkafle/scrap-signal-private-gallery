@@ -1,0 +1,107 @@
+[
+  {
+    "capability": "code",
+    "source": "archive",
+    "outcome": "preserve",
+    "status": "in_progress",
+    "next_action": "Import full reviewed source"
+  },
+  {
+    "capability": "schema",
+    "source": "archived SQL",
+    "outcome": "migrate to CarScrap_final",
+    "status": "pending",
+    "next_action": "Inspect live source and destination before applying SQL"
+  },
+  {
+    "capability": "records",
+    "source": "not supplied",
+    "outcome": "preserve",
+    "status": "blocked",
+    "next_action": "Supply source CSV/JSON exports"
+  },
+  {
+    "capability": "auth identities",
+    "source": "not supplied",
+    "outcome": "preserve",
+    "status": "blocked",
+    "next_action": "Supply original user IDs and emails; verify destination Auth"
+  },
+  {
+    "capability": "authorization",
+    "source": "SQL and admin call sites",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Verify effective destination RLS and grants"
+  },
+  {
+    "capability": "uploaded file bytes",
+    "source": "not supplied",
+    "outcome": "preserve",
+    "status": "blocked",
+    "next_action": "Supply enquiry-photos bytes and path manifest"
+  },
+  {
+    "capability": "external providers",
+    "source": "CARTO, Leaflet, Unsplash, WhatsApp",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Verify unchanged runtime loading"
+  },
+  {
+    "capability": "public endpoints",
+    "source": "enquiries and retention",
+    "outcome": "preserve",
+    "status": "in_progress",
+    "next_action": "Import handlers and verify safe paths"
+  },
+  {
+    "capability": "callbacks",
+    "source": "Auth /admin",
+    "outcome": "reconfigure",
+    "status": "blocked",
+    "next_action": "Destination credentials and redirect configuration"
+  },
+  {
+    "capability": "webhooks",
+    "source": "none found in archive",
+    "outcome": "inspect live configuration",
+    "status": "pending",
+    "next_action": "Inspect live external callers"
+  },
+  {
+    "capability": "schedules",
+    "source": "retention endpoint",
+    "outcome": "preserve",
+    "status": "blocked",
+    "next_action": "Inspect source schedule and configure destination"
+  },
+  {
+    "capability": "secrets",
+    "source": "only Lovable managed keys configured",
+    "outcome": "replace after verification",
+    "status": "blocked",
+    "next_action": "Secure destination credentials and notification configuration"
+  },
+  {
+    "capability": "notifications",
+    "source": "Lovable notifyOwner",
+    "outcome": "replace after verification",
+    "status": "blocked",
+    "next_action": "Confirm independent email provider, sender and recipient"
+  },
+  {
+    "capability": "cutover",
+    "source": "old backend intact",
+    "outcome": "controlled switch",
+    "status": "blocked",
+    "next_action": "Reconcile final export and verify destination deployment"
+  },
+  {
+    "capability": "verification",
+    "source": "source tests and browser",
+    "outcome": "verify",
+    "status": "in_progress",
+    "next_action": "Run tests and preview checks; live paths await credentials"
+  }
+]

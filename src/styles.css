@@ -8,6 +8,14 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+@import "./legacy/css/tokens.css";
+@import "./legacy/css/brand.css";
+@import "./legacy/css/base.css";
+@import "./legacy/css/components.css";
+@import "./legacy/css/pages.css";
+@import "./legacy/css/quote.css";
+@import "./legacy/css/admin.css";
+@import "./legacy/css/studio.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -17,8 +25,6 @@
  * The design lives in this file: oklch color tokens on the shadcn variables
  * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
  * new tokens as needed, font tokens, and custom styles and animations.
- * --popover colours dropdown, select, menu and popover panels and follows --card;
- * --accent colours their highlighted item.
  *
  * The @theme inline block maps CSS custom properties to Tailwind utility
  * classes (e.g. --color-primary -> bg-primary, text-primary).
@@ -75,13 +81,18 @@
 }
 
 :root {
+  --color-night: oklch(0.19 0.035 255);
+  --color-night-soft: oklch(0.25 0.04 255);
+  --color-hero-text: oklch(0.99 0.003 90);
+  --color-hero-muted: oklch(0.86 0.015 250);
+  --color-dark-line: oklch(1 0 0 / 16%);
   --radius: 0.625rem;
   --background: oklch(1 0 0);
   --foreground: oklch(0.129 0.042 264.695);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: var(--card);
-  --popover-foreground: var(--card-foreground);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.129 0.042 264.695);
   --primary: oklch(0.208 0.042 265.755);
   --primary-foreground: oklch(0.984 0.003 247.858);
   --secondary: oklch(0.968 0.007 247.896);
@@ -116,8 +127,8 @@
   --foreground: oklch(0.984 0.003 247.858);
   --card: oklch(0.208 0.042 265.755);
   --card-foreground: oklch(0.984 0.003 247.858);
-  --popover: var(--card);
-  --popover-foreground: var(--card-foreground);
+  --popover: oklch(0.208 0.042 265.755);
+  --popover-foreground: oklch(0.984 0.003 247.858);
   --primary: oklch(0.929 0.013 255.508);
   --primary-foreground: oklch(0.208 0.042 265.755);
   --secondary: oklch(0.279 0.041 260.031);
@@ -155,4 +166,144 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
   }
+}
+
+
+/* Interactive service-area map */
+.service-map-section { margin: 5.5rem 0; }
+.service-map-heading { display: flex; align-items: end; justify-content: space-between; gap: 2rem; margin-bottom: 1.5rem; }
+.service-map-heading h2 { margin: .35rem 0 .65rem; font-size: clamp(1.8rem, 3vw, 2.8rem); line-height: 1.08; letter-spacing: -.045em; }
+.service-map-heading p:not(.eyebrow) { max-width: 620px; margin: 0; color: var(--color-muted-foreground); line-height: 1.7; }
+.service-map-count { display: flex; align-items: center; gap: .65rem; flex: 0 0 auto; padding: .7rem 1rem; border: 1px solid var(--color-border); border-radius: 999px; background: var(--color-card); }
+.service-map-count strong { font-size: 1.15rem; }
+.service-map-count span { color: var(--color-muted-foreground); font-size: .78rem; }
+.service-map-frame { position: relative; overflow: hidden; border: 1px solid var(--color-border); border-radius: 1.25rem; background: var(--color-muted); box-shadow: 0 18px 55px rgb(15 23 42 / 9%); }
+.service-area-map { width: 100%; height: clamp(340px, 48vw, 540px); z-index: 0; }
+.service-map-legend { position: absolute; z-index: 500; left: 1rem; bottom: 1rem; display: flex; align-items: center; gap: .55rem; padding: .65rem .85rem; border: 1px solid rgb(15 23 42 / 8%); border-radius: 999px; background: rgb(255 255 255 / 94%); color: #263342; font-size: .78rem; font-weight: 600; box-shadow: 0 4px 18px rgb(15 23 42 / 10%); }
+.service-map-legend__dot { width: .55rem; height: .55rem; border-radius: 50%; background: #ed6b43; box-shadow: 0 0 0 4px rgb(237 107 67 / 16%); }
+.service-map-note { margin: .8rem 0 0; color: var(--color-muted-foreground); font-size: .82rem; line-height: 1.6; }
+.service-map-fallback { display: grid; min-height: 340px; place-items: center; padding: 2rem; color: var(--color-muted-foreground); text-align: center; }
+.service-map-pin-wrap { background: transparent; border: 0; }
+.service-map-pin { position: relative; display: grid; width: 28px; height: 28px; place-items: center; border: 3px solid #fff; border-radius: 50% 50% 50% 0; background: #ed6b43; box-shadow: 0 4px 12px rgb(15 23 42 / 28%); transform: rotate(-45deg); }
+.service-map-pin span { width: 7px; height: 7px; border-radius: 50%; background: #fff; }
+.service-map-frame .leaflet-popup-content-wrapper { border-radius: 12px; }
+.service-map-frame .leaflet-popup-content { margin: 12px 16px; line-height: 1.55; }
+.service-map-frame .leaflet-popup-content strong { color: #172033; font-size: .95rem; }
+.service-map-frame .leaflet-popup-content span { color: #64748b; font-size: .78rem; }
+@media (max-width: 640px) {
+  .service-map-section { margin: 3.5rem 0; }
+  .service-map-heading { align-items: start; flex-direction: column; gap: 1rem; }
+  .service-area-map { height: 390px; }
+}
+
+/* Homepage service-area map */
+.home-service-map-section {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(4.5rem, 8vw, 7.5rem) 0;
+  background: linear-gradient(135deg, #f6f8fa 0%, #eef2f5 100%);
+}
+.home-service-map__layout {
+  display: grid;
+  grid-template-columns: minmax(260px, .78fr) minmax(0, 1.45fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+}
+.home-service-map__copy h2 {
+  margin: .55rem 0 1.1rem;
+  font-size: clamp(2.35rem, 4vw, 3.8rem);
+  line-height: .98;
+  letter-spacing: -.055em;
+}
+.home-service-map__copy h2 span { color: var(--color-brand-700); }
+.home-service-map__lead {
+  max-width: 420px;
+  margin: 0;
+  color: var(--color-ink-500);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+.home-service-map__locations { margin: 2rem 0 1.8rem; }
+.home-service-map__label {
+  margin: 0 0 .85rem;
+  color: var(--color-ink-500);
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: .14em;
+}
+.home-service-map__locations ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.home-service-map__locations li {
+  padding: .48rem .72rem;
+  border: 1px solid rgb(35 55 75 / 10%);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 82%);
+  color: #344256;
+  font-size: .75rem;
+  font-weight: 600;
+  transition: border-color .2s ease, background .2s ease, transform .2s ease;
+}
+.home-service-map__locations li:hover {
+  transform: translateY(-2px);
+  border-color: rgb(237 107 67 / 45%);
+  background: #fff;
+}
+.home-service-map__map-column { min-width: 0; }
+.home-service-map__map-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: .85rem;
+  color: #64748b;
+  font-size: .67rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+.home-service-map__map-heading > span { display: flex; align-items: center; gap: .6rem; }
+.home-service-map__map-heading strong {
+  padding: .5rem .7rem;
+  border: 1px solid rgb(35 55 75 / 10%);
+  border-radius: 999px;
+  background: #fff;
+  color: #344256;
+  font-size: .65rem;
+  white-space: nowrap;
+}
+.home-service-map__live-dot {
+  width: .48rem;
+  height: .48rem;
+  border-radius: 50%;
+  background: #20a477;
+  box-shadow: 0 0 0 4px rgb(32 164 119 / 12%);
+}
+.service-map-frame--home {
+  border: 7px solid #fff;
+  border-radius: 1.4rem;
+  box-shadow: 0 25px 70px rgb(18 38 58 / 16%);
+}
+.service-area-map--home { height: clamp(390px, 42vw, 550px); }
+.home-service-map__note {
+  margin: .85rem 0 0;
+  color: #687789;
+  font-size: .75rem;
+  line-height: 1.6;
+}
+@media (max-width: 900px) {
+  .home-service-map__layout { grid-template-columns: 1fr; gap: 2.5rem; }
+  .home-service-map__copy { max-width: 720px; }
+  .home-service-map__locations { margin: 1.5rem 0; }
+  .service-area-map--home { height: 430px; }
+}
+@media (max-width: 560px) {
+  .home-service-map-section { padding: 3.75rem 0; }
+  .home-service-map__map-heading { align-items: flex-start; font-size: .59rem; }
+  .service-map-frame--home { border-width: 4px; border-radius: 1rem; }
+  .service-area-map--home { height: 360px; }
 }
